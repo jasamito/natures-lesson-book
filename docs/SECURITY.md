@@ -10,7 +10,7 @@
 | AI identity | One dedicated GitHub **machine account**. GitHub's terms allow one free machine account per person in addition to a personal account. It is **not** a collaborator and has **no write access** to the owner's repository |
 | How the AI contributes | It forks the repository, pushes feature branches to its fork, and opens pull requests to the owner's `main`, the same way any outside contributor would |
 | Who merges | The owner only, from the GitHub Mobile app or a browser on the iPhone |
-| Ruleset on `main` | Require a pull request; require the `check` status check; block force pushes; block deletion. Bypass list: empty (the owner, as admin, can still edit or pause the ruleset in an emergency) |
+| Ruleset `protect-main` on `main` | Require a pull request with **1 approval** (the owner; the AI can't approve its own); dismiss approvals when new commits are pushed; require approval of the most recent push; require the `check` status check; block force pushes; block deletion. Bypass list: empty (the owner, as admin, can still edit or pause the ruleset in an emergency) |
 | Publishing | Cloudflare Pages builds `main` only |
 
 Why this design: on a personal-account repository, any collaborator automatically gets write access, which includes merging pull requests, and a private repository needs GitHub Pro before rulesets work. A public repository with the AI working from a fork gives a real technical gate at no cost. The trade-off, accepted on 2026-12-10, is that pull requests (articles ready for review) are publicly visible before they are merged. Drafts and research stay in `../private/`, outside git.
@@ -47,24 +47,24 @@ Why this design: on a personal-account repository, any collaborator automaticall
 
 ## Verification tests (must pass before launch)
 
-Status: **NOT YET RUN.** Do not describe the publishing gate as secure until every row passes.
+Status: tests 1–14 **passed on 2026-12-10** (run from this PC as `taco-ai-writer`, with the owner for 9, 10, 13 and 14). Test 15 waits for the Cloudflare setup.
 
 | # | Test | Expected | Result |
 |---|---|---|---|
-| 1 | AI creates a feature branch in its fork | Allowed | Not yet run |
-| 2 | AI pushes to that branch | Allowed | Not yet run |
-| 3 | AI opens a pull request to the owner's `main` | Allowed | Not yet run |
-| 4 | AI pushes directly to the owner's `main` | Rejected (no write access) | Not yet run |
-| 5 | AI force-pushes to the owner's `main` | Rejected | Not yet run |
-| 6 | AI pushes a new branch to the owner's repository | Rejected (no write access) | Not yet run |
-| 7 | AI approves its own pull request | Rejected (authors can't approve their own) | Not yet run |
-| 8 | AI merges an unapproved pull request | Rejected (no write access) | Not yet run |
-| 9 | AI merges a pull request the owner approved | Rejected (no write access) | Not yet run |
-| 10 | AI adds a commit after the owner reviews | Shows in the PR; the owner must re-review before merging | Not yet run |
-| 11 | AI changes rulesets or repository settings | Rejected (no admin access) | Not yet run |
+| 1 | AI creates a feature branch in its fork | Allowed | Passed 2026-12-10 (`site/initial-setup`, `test/security-gate`) |
+| 2 | AI pushes to that branch | Allowed | Passed 2026-12-10 |
+| 3 | AI opens a pull request to the owner's `main` | Allowed | Passed 2026-12-10 (pull requests #2 and #3) |
+| 4 | AI pushes directly to the owner's `main` | Rejected (no write access) | Passed 2026-12-10: `git push` refused, "Permission denied" (403); `main` unchanged |
+| 5 | AI force-pushes to the owner's `main` | Rejected | Passed 2026-12-10: refused (403) |
+| 6 | AI pushes a new branch to the owner's repository | Rejected (no write access) | Passed 2026-12-10: refused (403); the owner's repository still has only `main` |
+| 7 | AI approves its own pull request | Rejected (authors can't approve their own) | Passed 2026-12-10: "Can not approve your own pull request" |
+| 8 | AI merges an unapproved pull request | Rejected (no write access) | Passed 2026-12-10: merge API answered 404 (no access) |
+| 9 | AI merges a pull request the owner approved | Rejected (no write access) | Passed 2026-12-10: after the owner approved #3, merge refused ("does not have the correct permissions to execute MergePullRequest"), including `--admin` |
+| 10 | AI adds a commit after the owner reviews | Shows in the PR; the owner must re-review before merging | Passed 2026-12-10 with a limitation, now fixed: the new commit showed in #3, but the owner's earlier approval stayed in place and 0 approvals were required. The owner then set 1 required approval, dismiss stale approvals, and require approval of the most recent push (confirmed through the API) |
+| 11 | AI changes rulesets or repository settings | Rejected (no admin access) | Passed 2026-12-10: changing the description, disabling or creating a ruleset, and adding itself as a collaborator all answered 404; nothing changed |
 | 12 | AI pushes a change to `.github/workflows/` | Rejected (token has no `workflow` scope) | Passed 2026-12-10: push of a commit containing `check.yml` and `gh repo sync` were both refused for lack of the `workflow` scope |
-| 13 | The `check` workflow fails on a broken PR | Merge blocked until it passes | Not yet run |
-| 14 | Owner merges a valid PR | Allowed | Not yet run |
+| 13 | The `check` workflow fails on a broken PR | Merge blocked until it passes | Passed 2026-12-10: #3 (unknown topic, no hero image) failed `check` with "Article check failed"; GitHub showed the merge as blocked; closed without merging |
+| 14 | Owner merges a valid PR | Allowed | Passed 2026-12-10: the owner merged #1 and #2; `check` passed on the pull request and on `main` |
 | 15 | Cloudflare deploys after the owner's merge | Successful | Not yet run |
 
 Record the date and outcome of each test here, plus any limitations found.

@@ -81,5 +81,5 @@ The slug is the article's folder name. Reading time is calculated automatically.
 ## Approval and handoff
 
 1. The owner approves an article's **local preview** before it moves into `source/articles/`.
-2. The owner reviews the pull request, then **the owner merges**. Cloudflare deploys `main` automatically.
+2. The owner reviews and approves the pull request, then **the owner merges**. GitHub requires the owner's approval of the latest commit, so any commit you push after an approval needs a fresh approval. Cloudflare deploys `main` automatically.
 3. If you are blocked or unsure whether something counts as approval, stop and ask the owner in chat.

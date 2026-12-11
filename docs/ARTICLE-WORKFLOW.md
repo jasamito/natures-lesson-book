@@ -32,7 +32,7 @@ Drafts stay outside the repository on purpose: git cannot see them, so they cann
 6. **Promote.** After approval, create a branch `article/<slug>` in the AI fork, move the draft folder into `source/articles/<slug>/`, and set `draft: false` and the intended `pubDate`. The research record stays in `../private/`.
 7. **Test.** Run `npm test`. It must pass.
 8. **Pull request.** Push the branch to the AI fork and open a pull request against the owner's `main`. In the description, give a summary, the list of sources, and a confirmation that every verse was checked with `egw-library`.
-9. **Owner review and merge.** The owner reviews the pull request (the GitHub Mobile app works well for this). If changes are needed, the agent pushes new commits to the same branch. **Only the owner merges.**
+9. **Owner review, approval and merge.** The owner reviews the pull request (the GitHub Mobile app works well for this). If changes are needed, the agent pushes new commits to the same branch. **Only the owner merges.** GitHub requires the owner to **approve the latest version** (Review changes → Approve) before the merge button works; any new commit cancels an earlier approval.
 10. **Deployment.** Cloudflare builds `main` and publishes it within a few minutes.
 
 ## Writing the article body (Markdown)
