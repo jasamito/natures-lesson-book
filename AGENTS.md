@@ -57,6 +57,7 @@ collection: [lessons-from-nature]    # wonders-of-creation and/or lessons-from-n
 tags: [vines, water transport]
 scripture: ["John 15:4-5"]
 featured: false
+aiAssisted: true                  # default; shows the "About this article" AI note. false only if no AI was used
 hero:
   image: ./hero.jpg
   alt: "Describe what the image shows"     # required

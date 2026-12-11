@@ -453,6 +453,9 @@ main { display: block; min-height: 60vh; }
   .references ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; font-size: 0.98rem; color: var(--ink-soft); }
   .references a { color: var(--brand-ink); word-break: break-word; }
   .ref-note { color: var(--muted); }
+  .ai-note { margin: 0; padding: 14px 16px; border-radius: 6px; background: var(--panel); color: var(--ink-soft); font-size: 0.95rem; font-style: italic; }
+  .ai-note strong { font-style: normal; }
+  .ai-note a { color: var(--brand-ink); }
   .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .tags li { font-family: var(--font-sans); font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: var(--panel); color: var(--ink-soft); }
 
