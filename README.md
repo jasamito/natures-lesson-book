@@ -2,7 +2,7 @@
 
 *The wonders of His works, the wisdom of His Word.*
 
-Source code for [natureslessonbook.com](https://natureslessonbook.com/): an online magazine about remarkable discoveries in the natural world, read in the light of Scripture. There are no adverts, no tracking and no cookies.
+Source code for [natureslessonbook.com](https://natureslessonbook.com/): an online magazine about remarkable discoveries in the natural world, read in the light of Scripture. There are no advertising networks, no tracking cookies and no accounts; visits are counted with cookieless statistics.
 
 ## Quick start
 

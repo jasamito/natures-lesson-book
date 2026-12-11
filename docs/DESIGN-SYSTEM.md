@@ -15,7 +15,7 @@ What we improve: no advert slots anywhere; a compact mobile header; a narrower r
 - Clean editorial typography with a strong hierarchy.
 - Generous but not excessive whitespace.
 - Natural, restrained colour; no heavy gradients or decorative animation.
-- Every pixel serves the reader. **No ads, no sponsored blocks, no empty ad spaces.**
+- Every pixel serves the reader. **No advertising networks, no sponsored blocks, no empty ad spaces.**
 
 ## Colour
 

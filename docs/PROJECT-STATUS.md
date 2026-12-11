@@ -65,6 +65,7 @@ Last updated: 2026-12-10
 | 2026-12-10 | Dark mode uses New Atlas's neutral palette (`#121212` page, `#e8e8e8` text), not green |
 | 2026-12-10 | Security: public repo plus an AI machine account working from a fork, with owner-only merges (no GitHub Pro needed) |
 | 2026-12-10 | Drafts and research live outside the repository, in `../private/` |
+| 2026-12-10 | Visitor statistics with Cloudflare Web Analytics (free, cookieless, no personal data). Wording is "no advertising networks" and "no tracking cookies". The privacy page describes service providers by role, without naming them |
 | 2026-12-10 | Homepage headings: "Featured Discoveries" (carousel) and "Latest Articles" |
 | 2026-12-10 | Topics: Animal Kingdom, Plant Life, Human Body, Earth and Sky, Microscopic World. A topic appears in navigation only once it has published articles |
 | 2026-12-10 | Contact via Web3Forms; no email address shown on the site |
