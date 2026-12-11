@@ -48,7 +48,7 @@ Why this design: on a personal-account repository, any collaborator automaticall
 
 ## Verification tests (must pass before launch)
 
-Status: tests 1–14 **passed on 2026-12-10** (run from this PC as `taco-ai-writer`, with the owner for 9, 10, 13 and 14). Test 15 waits for the Cloudflare setup.
+Status: **all 15 tests passed on 2026-12-10** (run from this PC as `taco-ai-writer`, with the owner for 9, 10, 13, 14 and 15).
 
 | # | Test | Expected | Result |
 |---|---|---|---|
@@ -66,7 +66,7 @@ Status: tests 1–14 **passed on 2026-12-10** (run from this PC as `taco-ai-writ
 | 12 | AI pushes a change to `.github/workflows/` | Rejected (token has no `workflow` scope) | Passed 2026-12-10: push of a commit containing `check.yml` and `gh repo sync` were both refused for lack of the `workflow` scope |
 | 13 | The `check` workflow fails on a broken PR | Merge blocked until it passes | Passed 2026-12-10: #3 (unknown topic, no hero image) failed `check` with "Article check failed"; GitHub showed the merge as blocked; closed without merging |
 | 14 | Owner merges a valid PR | Allowed | Passed 2026-12-10: the owner merged #1 and #2; `check` passed on the pull request and on `main` |
-| 15 | Cloudflare deploys after the owner's merge | Successful | Pending: runs with the merge of the pull request that records the Cloudflare setup |
+| 15 | Cloudflare deploys after the owner's merge | Successful | Passed 2026-12-10: the owner merged #5 and #6; Cloudflare published both automatically (new privacy page, statistics script and updated security headers live on natureslessonbook.com) |
 
 Record the date and outcome of each test here, plus any limitations found.
 
