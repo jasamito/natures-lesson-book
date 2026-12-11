@@ -65,7 +65,7 @@ Status: tests 1–14 **passed on 2026-12-10** (run from this PC as `taco-ai-writ
 | 12 | AI pushes a change to `.github/workflows/` | Rejected (token has no `workflow` scope) | Passed 2026-12-10: push of a commit containing `check.yml` and `gh repo sync` were both refused for lack of the `workflow` scope |
 | 13 | The `check` workflow fails on a broken PR | Merge blocked until it passes | Passed 2026-12-10: #3 (unknown topic, no hero image) failed `check` with "Article check failed"; GitHub showed the merge as blocked; closed without merging |
 | 14 | Owner merges a valid PR | Allowed | Passed 2026-12-10: the owner merged #1 and #2; `check` passed on the pull request and on `main` |
-| 15 | Cloudflare deploys after the owner's merge | Successful | Not yet run |
+| 15 | Cloudflare deploys after the owner's merge | Successful | Pending: runs with the merge of the pull request that records the Cloudflare setup |
 
 Record the date and outcome of each test here, plus any limitations found.
 
