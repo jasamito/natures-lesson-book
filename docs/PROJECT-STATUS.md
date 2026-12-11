@@ -72,6 +72,7 @@ Last updated: 2026-12-10
 | 2026-12-10 | Contact via Web3Forms; no email address shown on the site |
 | 2026-12-10 | No public comments at launch |
 | 2026-12-10 | Canonical address is `https://natureslessonbook.com/`; `www` redirects to it |
+| 2026-12-11 | New logo: a leaf in a frame, all green (one colour, follows the header colour in dark mode), replacing the open-book mark. Picked by the owner from 10 coded concepts and Magnific explorations, then redrawn as a clean vector (concepts in `../private/design/logo-concepts/`). Used in the header, footer, favicon and default sharing image |
 
 ## Open questions
 
