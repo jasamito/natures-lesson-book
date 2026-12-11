@@ -26,6 +26,7 @@ Last updated: 2026-12-10
 - **2026-12-10**: The owner revoked the old Git Credential Manager authorization on the owner's other GitHub account.
 - **2026-12-10**: Header text in dark mode set to pure white at the owner's request.
 - **2026-12-10**: GitHub accounts: owner (personal) `jasamito`; AI machine account `taco-ai-writer`.
+- **2026-12-10**: Privacy page rewritten with the owner and cookieless visitor statistics (Cloudflare Web Analytics) added (#6). Checked live in a browser: the statistics script loads and its page-view report is accepted, no cookies are set, no console or security-policy errors. Security test 15 passed (merges publish automatically).
 - **2026-12-10**: Site added through pull request #2; security tests recorded through #4.
 - **2026-12-10**: **Launched.** Cloudflare Pages project `natures-lesson-book` connected to `main` (preview deployments off); `natureslessonbook.com` moved to Cloudflare DNS and connected, with `www` redirected to it. Checked 2026-12-10: `https://natureslessonbook.com/` serves every page with the security headers from `_headers`; `www` and `http://` redirect (301) to it; unknown pages get the 404 page. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
@@ -47,12 +48,12 @@ Last updated: 2026-12-10
    5. Done 2026-12-10 (owner reported): Dependabot alerts, secret scanning and push protection on; Actions workflow permissions read-only; Actions can't create or approve pull requests; fork workflows need approval for first-time contributors.
    6. Done 2026-12-10: the owner added `.github/workflows/check.yml` through the GitHub website (pull request #1, merged; the `check` run passed on the pull request and on `main`; the file matches this repository's copy byte for byte). The AI account has no `workflow` scope, so only the owner can change the automatic check. Until the site is added, the check passes only if the repository holds nothing but `README.md` and that file.
    7. Done 2026-12-10: this PC is signed in to GitHub CLI as `taco-ai-writer` only (token scopes `gist`, `read:org`, `repo`; the default `workflow` scope was removed with `gh auth refresh --remove-scopes workflow`). Git uses that sign-in (`gh auth setup-git`); commits use the account's noreply email. The first pull request (`site/initial-setup`, from the fork) adds the site.
-   8. Done 2026-12-10: security tests 1–14 passed (see [SECURITY.md](SECURITY.md)). Test 10 led to a stricter ruleset: 1 required approval, stale approvals dismissed, approval of the most recent push required. Test 15 runs with the first merge after Cloudflare was connected.
+   8. Done 2026-12-10: security tests 1–14 passed (see [SECURITY.md](SECURITY.md)). Test 10 led to a stricter ruleset: 1 required approval, stale approvals dismissed, approval of the most recent push required. Test 15 passed after Cloudflare was connected.
 2. **Contact form**: key added. Send one test message after launch (or earlier, with the owner's OK).
 3. **Newsletter**: choose a provider (requirements: confirmed opt-in, unsubscribe, privacy-respecting, free tier). Nothing gets activated without owner approval.
 4. **Photography**: replace the placeholder images with licensed nature photography.
 5. **First real article**: research → draft → local preview → PR, following [ARTICLE-WORKFLOW.md](ARTICLE-WORKFLOW.md).
-6. **Privacy page**: the owner reviews the wording before launch.
+6. Done 2026-12-10: **Privacy page** wording reviewed with the owner.
 7. Done 2026-12-10: **Cloudflare Pages and domain** (see [DEPLOYMENT.md](DEPLOYMENT.md)). The owner should sign out of Cloudflare in Chrome, since agents can drive that browser.
 
 ## Decisions log
