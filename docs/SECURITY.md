@@ -17,7 +17,7 @@ Why this design: on a personal-account repository, any collaborator automaticall
 
 ## Credentials on the agent PC
 
-- Git and GitHub CLI on the agent PC are signed in **only as the AI machine account**: `gh auth login` (web flow), then `gh auth setup-git`. Do not grant the `workflow` scope, so the AI cannot change GitHub Actions workflows.
+- Git and GitHub CLI on the agent PC are signed in **only as the AI machine account**: `gh auth login` (web flow), then `gh auth setup-git`. Current `gh` versions request the `workflow` scope by default, so remove it straight after signing in: `gh auth refresh --hostname github.com --remove-scopes workflow`. Check with `gh auth status` that the scopes are only `gist`, `read:org`, `repo`.
 - **The owner's own GitHub accounts are never signed in** to Git, GitHub CLI, Windows Credential Manager, or any browser profile an agent can control on this PC. Owner actions (approving, merging, settings, Cloudflare) happen on the iPhone.
 - The owner GitHub sign-in that used to be stored in Windows Credential Manager was removed on 2026-12-10.
 - No Cloudflare tokens or keys on the agent PC.
@@ -30,6 +30,7 @@ Why this design: on a personal-account repository, any collaborator automaticall
 - **No repository secrets.** Nothing in Actions can publish or reach Cloudflare.
 - GitHub requires approval before workflows run on pull requests from first-time contributors; keep that default.
 - Treat any change to workflows, `package.json`, the lockfile or `scripts/` as security-sensitive during review.
+- Only the owner changes `.github/workflows/`, through the GitHub website. Afterwards the fork can't catch up on its own (that also counts as a workflow change), so the owner signs in as the AI account in a private window and clicks **Sync fork → Update branch** on the fork. Agents base new branches on `upstream/main` (the owner's repository).
 
 ## Cloudflare
 
@@ -61,7 +62,7 @@ Status: **NOT YET RUN.** Do not describe the publishing gate as secure until eve
 | 9 | AI merges a pull request the owner approved | Rejected (no write access) | Not yet run |
 | 10 | AI adds a commit after the owner reviews | Shows in the PR; the owner must re-review before merging | Not yet run |
 | 11 | AI changes rulesets or repository settings | Rejected (no admin access) | Not yet run |
-| 12 | AI pushes a change to `.github/workflows/` | Rejected (token has no `workflow` scope) | Not yet run |
+| 12 | AI pushes a change to `.github/workflows/` | Rejected (token has no `workflow` scope) | Passed 2026-12-10: push of a commit containing `check.yml` and `gh repo sync` were both refused for lack of the `workflow` scope |
 | 13 | The `check` workflow fails on a broken PR | Merge blocked until it passes | Not yet run |
 | 14 | Owner merges a valid PR | Allowed | Not yet run |
 | 15 | Cloudflare deploys after the owner's merge | Successful | Not yet run |
