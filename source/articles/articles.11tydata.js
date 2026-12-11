@@ -14,6 +14,9 @@ export default {
   draft: false,
   demo: false,
   featured: false,
+  // Shows the "About this article" AI-assistance note at the end of the article.
+  // Set `aiAssisted: false` in an article's frontmatter only if no AI was used to research or draft it.
+  aiAssisted: true,
   tags: [],
   scripture: [],
   references: [],

@@ -81,6 +81,10 @@ ogType: article
     </section>
     {%- endif %}
 
+    {%- if aiAssisted %}
+    <p class="ai-note" data-pagefind-ignore><strong>About this article:</strong> Nature's Lesson Book uses AI tools to help with research and drafting. Every article is checked by our editor against the research it cites, every Bible quotation is checked word for word against the King James Version, and nothing is published until a person has reviewed and approved it. If you notice an error, please <a href="/contact/">let us know</a>.</p>
+    {%- endif %}
+
     {%- if tags.length %}
     <ul class="tags" aria-label="Tags" role="list">
       {%- for t in tags %}

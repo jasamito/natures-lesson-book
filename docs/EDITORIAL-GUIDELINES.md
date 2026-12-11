@@ -69,11 +69,15 @@ Two approaches are equally valid:
 - **Label illustrations as illustrations.** AI-generated or drawn images must set `isIllustration: true` and must never be presented as scientific photographs.
 - Every image needs meaningful **alt text** describing what it shows.
 
-## 7. Corrections
+## 7. AI assistance
+
+AI tools help research and draft articles. Every article therefore ends with an **"About this article"** note (set in the article layout, wording approved by the owner on 2026-12-11) saying so, and saying what a person checks: the cited research, every Bible quotation, and the final approval before publishing. The note appears automatically (`aiAssisted: true` is the default); set `aiAssisted: false` only for an article written without AI. The note is only honest if the checks really happen, so this guideline does not replace sections 2 and 3.
+
+## 8. Corrections
 
 If a published article contains an error, fix it and add a dated **correction note** at the end of the article that says what changed. Never make silent edits to facts. Update `updatedDate` as well.
 
-## 8. Tone checklist before review
+## 9. Tone checklist before review
 
 - [ ] Every scientific claim matches its source, at the source's level of certainty.
 - [ ] Every Scripture quotation is verified verbatim KJV.
