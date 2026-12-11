@@ -15,6 +15,11 @@ export default {
   // the form then shows a "not yet connected" notice instead of submitting.
   web3formsKey: "ca1b2f24-fef4-4170-bcc6-b7aa91a46137",
 
+  // Cloudflare Web Analytics site token (cookieless visitor statistics). Public by design:
+  // it appears in every page. Empty = the statistics script is not added. Only production
+  // builds include it. If this changes, check the CSP in source/_headers.njk and /privacy/.
+  analyticsToken: "d3a3afe6d5c3483184cf046626cda5a5",
+
   // Newsletter signup. Provider not chosen yet. When chosen, put only the provider's
   // PUBLIC form action URL here (never an API key).
   newsletterFormAction: "",

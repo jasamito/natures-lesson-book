@@ -43,6 +43,7 @@ Why this design: on a personal-account repository, any collaborator automaticall
 - Secret scanning push protection and Dependabot alerts: enable both in the repository settings (free on public repositories).
 - `.gitignore` excludes `.env`, keys and private folders. `.claude/settings.json` blocks agents from reading secret files.
 - The contact form's Web3Forms access key is public by design (it can only send messages to the owner's inbox); no email address appears on the site.
+- Visitor statistics: Cloudflare Web Analytics (cookieless, no personal data). Its site token in `source/_data/site.js` is public by design. The CSP allows only `https://static.cloudflareinsights.com` (script) and `https://cloudflareinsights.com` (beacon) for it; remove both if analytics is ever turned off. Use the manual snippet, not Cloudflare's automatic injection, so the script stays visible in the repository.
 - Commit email: use GitHub's private "noreply" address on both accounts.
 
 ## Verification tests (must pass before launch)
