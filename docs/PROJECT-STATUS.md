@@ -28,15 +28,16 @@ Last updated: 2026-12-11
 - **2026-12-10**: GitHub accounts: owner (personal) `jasamito`; AI machine account `taco-ai-writer`.
 - **2026-12-10**: Privacy page rewritten with the owner and cookieless visitor statistics (Cloudflare Web Analytics) added (#6). Checked live in a browser: the statistics script loads and its page-view report is accepted, no cookies are set, no console or security-policy errors. Security test 15 passed (merges publish automatically).
 - **2026-12-11**: First two articles published (#8 dragonfly, #9 bear), dated 10 and 11 December 2026 at the owner's request.
+- **2026-12-11**: AI-assistance note at the end of every article (longer wording approved by the owner), added once in the article layout with an `aiAssisted` setting, default on (#10).
+- **2026-12-11**: Two more articles published, dated 11 December 2026 at the owner's request: Beauty for Ashes (#11) and The Orchid's Hidden Nursery (#12). New logo (#13).
+- **2026-12-11**: **One collection per article** (owner decision): Scripture first → Lessons from Nature, discovery first → Wonders of Creation. The rule is in [PROJECT-VISION.md](PROJECT-VISION.md#two-editorial-collections). The four published articles are all Wonders of Creation (bear, pine and orchid moved out of Lessons). Pull request `site/one-collection`.
 - **2026-12-10**: Site added through pull request #2; security tests recorded through #4.
 - **2026-12-10**: **Launched.** Cloudflare Pages project `natures-lesson-book` connected to `main` (preview deployments off); `natureslessonbook.com` moved to Cloudflare DNS and connected, with `www` redirected to it. Checked 2026-12-10: `https://natureslessonbook.com/` serves every page with the security headers from `_headers`; `www` and `http://` redirect (301) to it; unknown pages get the 404 page. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## In progress
 
 - Design review by the owner (local preview).
-- **2026-12-11**: AI-assistance note at the end of every article (wording approved by the owner, longer version), added once in the article layout with an `aiAssisted` setting (default on). Pull request `site/ai-note`.
-- **2026-12-11**: Two more articles approved by the owner after local preview and dated 11 December 2026 at the owner's request (more articles before the site is shared): `beauty-for-ashes` (lodgepole pine cones that open in fire) and `the-orchids-hidden-nursery` (an orchid feeding seedlings through a shared fungus). One pull request each. Research records in `../private/research/<slug>/`.
-- **2026-12-11**: Three "Lessons from Nature" articles in research at the owner's request: bird migration timing (Jeremiah 8:7), locust swarming (Proverbs 30:27), sheep recognising faces and voices (John 10:4). The remaining ideas are kept in `../private/ideas.md`.
+- **2026-12-11**: The first three Lessons from Nature articles, approved by the owner after local preview and dated 11 December 2026: The Stork Knows Her Appointed Times (Jeremiah 8:7), The Locusts Have No King (Proverbs 30:24–28) and The Sheep Know His Voice (John 10). One pull request each. Research records in `../private/research/<slug>/`; the remaining ideas are in `../private/ideas.md`.
 
 ## Known issues
 
@@ -77,6 +78,7 @@ Last updated: 2026-12-11
 | 2026-12-10 | No public comments at launch |
 | 2026-12-10 | Canonical address is `https://natureslessonbook.com/`; `www` redirects to it |
 | 2026-12-11 | New logo: a leaf in a frame, all green (one colour, follows the header colour in dark mode), replacing the open-book mark. Picked by the owner from 10 coded concepts and Magnific explorations, then redrawn as a clean vector (concepts in `../private/design/logo-concepts/`). Used in the header, footer, favicon and default sharing image |
+| 2026-12-11 | One collection per article: started from a Bible verse → Lessons from Nature; started from a discovery → Wonders of Creation. Both collections kept |
 
 ## Open questions
 

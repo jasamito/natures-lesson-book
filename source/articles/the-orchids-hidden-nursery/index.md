@@ -4,7 +4,7 @@ description: "An orchid seed is almost as fine as dust and carries next to no fo
 pubDate: 2026-12-11
 draft: false
 category: plant-life
-collection: [lessons-from-nature, wonders-of-creation]
+collection: [wonders-of-creation]
 tags: [orchids, seeds, fungi, mycorrhiza, plants]
 scripture: ["Psalm 128:3", "1 Thessalonians 2:7-8"]
 featured: false
