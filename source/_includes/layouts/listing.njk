@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+---
+{%- from "partials/cards.njk" import card -%}
+{#- Expects: title, kicker (optional), intro (optional), and `items` set by the page. -#}
+<div class="container">
+  <header class="page-header">
+    {%- if kicker %}<p class="label label-collection kicker">{{ kicker }}</p>{% endif %}
+    <h1>{{ title }}</h1>
+    {%- if intro %}<p class="page-intro">{{ intro }}</p>{% endif %}
+  </header>
+  {{ content | safe }}
+</div>

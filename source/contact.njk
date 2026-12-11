@@ -1,0 +1,41 @@
+---
+layout: layouts/base.njk
+permalink: /contact/
+title: Contact
+description: "Send a question, a suggestion or a word of encouragement to Nature's Lesson Book."
+---
+{%- set connected = site.web3formsKey | length > 0 -%}
+<div class="container-text contact-page">
+  <header class="page-header">
+    <h1>Contact</h1>
+    <p class="page-intro">Questions, suggestions, a correction, or a note about how an article encouraged you: we would be glad to hear from you.</p>
+  </header>
+
+  {%- if not connected %}
+  <p class="notice" data-form-not-connected>The contact form is not connected yet. Please check back soon.</p>
+  {%- endif %}
+
+  <form class="form contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="{{ site.web3formsKey }}">
+    <input type="hidden" name="subject" value="New message from natureslessonbook.com">
+    <input type="hidden" name="from_name" value="Nature's Lesson Book website">
+    <input type="hidden" name="redirect" value="{{ site.url }}/contact/thanks/">
+    <div class="hp" aria-hidden="true">
+      <label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <div class="field">
+      <label for="c-name">Your name</label>
+      <input id="c-name" name="name" type="text" autocomplete="name" required maxlength="120">
+    </div>
+    <div class="field">
+      <label for="c-email">Your email</label>
+      <input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200">
+    </div>
+    <div class="field">
+      <label for="c-message">Message</label>
+      <textarea id="c-message" name="message" required maxlength="5000"></textarea>
+    </div>
+    <p class="meta">We use your email address only to reply to you. See our <a href="/privacy/">privacy notice</a>.</p>
+    <div><button class="btn btn-primary" type="submit"{% if not connected %} disabled{% endif %}>Send message</button></div>
+  </form>
+</div>

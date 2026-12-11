@@ -1,0 +1,42 @@
+{%- from "partials/icons.njk" import icon, logo -%}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="footer-wordmark" href="/">{{ logo(28) }}<span>Nature’s Lesson Book</span></a>
+      <p class="footer-tagline">{{ site.tagline }}</p>
+      <a class="btn btn-primary" href="/subscribe/">Subscribe</a>
+    </div>
+    <nav aria-label="Explore">
+      <h2 class="label">Explore</h2>
+      <ul>
+        <li><a href="/wonders-of-creation/">Wonders of Creation</a></li>
+        <li><a href="/lessons-from-nature/">Lessons from Nature</a></li>
+        <li><a href="/articles/">All articles</a></li>
+        <li><a href="/topics/">Topics</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="About this site">
+      <h2 class="label">About</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/subscribe/">Newsletter</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/rss.xml" class="rss">{{ icon("rss") }} RSS feed</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {{ "" | year }} Nature’s Lesson Book. Scripture quotations are from the King James Version.</p>
+    <p>No advertising. No tracking.</p>
+  </div>
+</footer>
+
+<dialog id="search-dialog" class="search-dialog" aria-labelledby="search-dialog-title">
+  <div class="search-head">
+    <h2 id="search-dialog-title" class="label">Search articles</h2>
+    <button type="button" class="icon-btn" data-search-close aria-label="Close search">{{ icon("close") }}</button>
+  </div>
+  <div id="search-ui" class="search-ui"></div>
+  <p class="search-fallback meta" hidden>Search works on the built site. Run <code>npm test</code> then <code>npm run preview</code> to try it locally.</p>
+</dialog>

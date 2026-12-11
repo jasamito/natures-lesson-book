@@ -1,0 +1,18 @@
+---
+layout: layouts/listing.njk
+permalink: /wonders-of-creation/
+title: "Wonders of Creation"
+kicker: "Collection"
+intro: "Extraordinary discoveries in the natural world, and what they reveal about the wisdom, power and care of the Creator."
+---
+{%- from "partials/cards.njk" import card -%}
+{%- set items = collections.articles | inCollection("wonders-of-creation") -%}
+{%- if not items.length %}
+<p class="notice empty">Articles will appear here as they are published.</p>
+{%- else %}
+<ul role="list" class="listing">
+  {%- for a in items %}
+  <li>{{ card(a, "list", loop.first, 2) }}</li>
+  {%- endfor %}
+</ul>
+{%- endif %}

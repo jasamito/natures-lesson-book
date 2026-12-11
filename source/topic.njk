@@ -1,0 +1,19 @@
+---
+layout: layouts/listing.njk
+pagination:
+  data: collections.topics
+  size: 1
+  alias: topic
+permalink: "/topics/{{ topic.key }}/"
+kicker: Topic
+eleventyComputed:
+  title: "{{ topic.title }}"
+  intro: "{{ topic.description }}"
+---
+{#- Only topics that have articles get a page (no empty categories). -#}
+{%- from "partials/cards.njk" import card -%}
+<ul role="list" class="listing">
+  {%- for a in collections.articles | inCategory(topic.key) %}
+  <li>{{ card(a, "list", loop.first, 2) }}</li>
+  {%- endfor %}
+</ul>

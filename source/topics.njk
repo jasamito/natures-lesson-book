@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+permalink: /topics/
+title: Topics
+description: "Browse Nature's Lesson Book articles by subject."
+---
+<div class="container">
+  <header class="page-header">
+    <h1>Topics</h1>
+    <p class="page-intro">Browse articles by subject. New topics appear here as articles are published.</p>
+  </header>
+  {%- if not collections.topics.length %}
+  <p class="notice empty">Topics will appear here once the first articles are published.</p>
+  {%- else %}
+  <ul role="list" class="topic-grid">
+    {%- for t in collections.topics %}
+    <li>
+      <a href="/topics/{{ t.key }}/">
+        <h2>{{ t.title }}</h2>
+        <p>{{ t.description }}</p>
+        <span class="meta">{{ t.count }} {{ "article" if t.count == 1 else "articles" }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</div>
