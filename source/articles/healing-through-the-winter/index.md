@@ -1,7 +1,7 @@
 ---
 title: "Healing Through the Winter"
 description: "For months a hibernating black bear neither eats nor drinks, and its heart beats only a few times a minute. Yet researchers found that its wounds heal, with new skin, new hair and very little scarring."
-pubDate: 2026-12-25
+pubDate: 2026-12-11
 draft: false
 category: animal-kingdom
 collection: [wonders-of-creation, lessons-from-nature]
