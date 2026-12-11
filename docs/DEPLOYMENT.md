@@ -30,10 +30,12 @@ Rules:
 
 ## Cloudflare Pages (production)
 
-**Not yet connected.** Connect only after the security tests in [SECURITY.md](SECURITY.md) pass and the owner authorizes launch. The owner does these steps on the iPhone or another device where the owner is signed in, never in an agent-controlled browser.
+**Connected 2026-12-10**, after security tests 1–14 passed and the owner authorized launch. Project `natures-lesson-book` on the owner's personal Cloudflare account (Free plan), live at `https://natureslessonbook.com/` and `https://natures-lesson-book.pages.dev/`.
+
+At the owner's request the agent clicked through this setup in the owner's signed-in Chrome; the owner changed the nameservers at NameSilo. The default remains: Cloudflare and registrar changes are made by the owner, or by an agent only when the owner asks in that session. Sign out of Cloudflare in any browser an agent can drive once the work is done.
 
 Settings:
-- Framework preset: Eleventy (or none)
+- Framework preset: **None** (the Eleventy preset assumes a different output folder)
 - Build command: `npm run build`
 - Build output directory: `site`
 - Node version: taken from `.node-version` (24)
@@ -43,11 +45,12 @@ Settings:
 - Cloudflare GitHub app: installed on the owner's personal account with **only** `natures-lesson-book` selected
 
 Custom domain:
-- Add `natureslessonbook.com` as the custom domain, and add `www.natureslessonbook.com` as well.
-- Redirect `www` to the apex domain (`https://natureslessonbook.com/`) with a Cloudflare redirect rule, so there is one canonical address. `url` in `source/_data/site.js` uses the apex URL.
-- HTTPS is automatic. Turn on "Always Use HTTPS".
-
-Before the domain is connected, the site can be checked at its `*.pages.dev` address.
+- Registrar: NameSilo. Nameservers: `chris.ns.cloudflare.com`, `hope.ns.cloudflare.com` (changed 2026-12-10; DNSSEC was off and stays off unless re-enabled through Cloudflare).
+- The Cloudflare zone holds only the two records Pages created: `natureslessonbook.com` and `www` as proxied CNAMEs to `natures-lesson-book.pages.dev`. NameSilo's parking records were not carried over. There are no email (MX) records.
+- Both `natureslessonbook.com` and `www.natureslessonbook.com` are custom domains of the Pages project.
+- Redirect rule "Redirect from WWW to root": `https://www.*` → `https://${1}`, 301, query string kept. `url` in `source/_data/site.js` uses the apex URL.
+- HTTP is redirected to HTTPS; the certificate is Cloudflare's free Universal SSL.
+- On adding the zone, "Share site and page insights" was turned off; the AI crawler settings were left at Cloudflare's defaults (allow), which the owner can change under AI Crawl Control.
 
 ## Rolling back
 
