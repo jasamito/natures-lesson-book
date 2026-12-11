@@ -19,7 +19,7 @@ Drafts stay outside the repository on purpose: git cannot see them, so they cann
 
 ## Steps
 
-1. **Propose.** The agent suggests a topic, which approach (A: nature → Scripture, or B: Scripture → nature), the collection(s), the topic category, and candidate sources. The owner picks.
+1. **Propose.** The agent suggests a topic, which approach (A: nature → Scripture, or B: Scripture → nature), the collection (one: Scripture first → Lessons from Nature, discovery first → Wonders of Creation; see [PROJECT-VISION.md](PROJECT-VISION.md#two-editorial-collections)), the topic category, and candidate sources. The owner picks.
 2. **Research.** Create `../private/research/<slug>/sources.md` and record:
    - full citations, with metadata copied from Crossref or the publisher, and DOI or URL;
    - which parts of each source were read (abstract, full text, figures);

@@ -36,7 +36,14 @@ These shape every article. They are an editorial framework, not headings that mu
 - **Wonders of Creation**: extraordinary discoveries that help readers know and appreciate the Creator. Not every one needs a spiritual analogy; sometimes the discovery leads straight to praise.
 - **Lessons from Nature**: natural objects or processes that illuminate a biblical teaching.
 
-An article can belong to one or both collections. Collections are separate from subject **topics** (Animal Kingdom, Plant Life, Human Body, Earth and Sky, Microscopic World), and tags cover specific subjects.
+Each article goes in **one** collection, decided by one question: **did the article start from a Bible verse, or from a discovery?**
+
+- It started from a verse that names the creature, plant or process, and the science helps explain that verse: **Lessons from Nature**.
+- It started from a discovery, and the article leads to praise of the Creator, with Scripture alongside: **Wonders of Creation**.
+
+A Bible phrase in the title does not decide it; where the article started does. (Owner decision, 2026-12-11. Before that, most articles were in both collections, which made the two pages show nearly the same list.) The article check still accepts a list, so this rule is kept by the editor, not by the build.
+
+Collections are separate from subject **topics** (Animal Kingdom, Plant Life, Human Body, Earth and Sky, Microscopic World), and tags cover specific subjects.
 
 ## Audience
 

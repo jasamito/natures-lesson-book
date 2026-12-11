@@ -4,7 +4,7 @@ description: "For months a hibernating black bear neither eats nor drinks, and i
 pubDate: 2026-12-11
 draft: false
 category: animal-kingdom
-collection: [wonders-of-creation, lessons-from-nature]
+collection: [wonders-of-creation]
 tags: [black bears, hibernation, wound healing, mammals]
 scripture: ["Job 12:7-9", "Psalm 147:3"]
 featured: true

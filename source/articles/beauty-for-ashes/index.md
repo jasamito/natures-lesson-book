@@ -4,7 +4,7 @@ description: "Some lodgepole pine cones stay sealed shut for years, glued closed
 pubDate: 2026-12-11
 draft: false
 category: plant-life
-collection: [lessons-from-nature, wonders-of-creation]
+collection: [wonders-of-creation]
 tags: [lodgepole pine, pine cones, seeds, fire, trees]
 scripture: ["Ecclesiastes 3:11", "Isaiah 61:3"]
 featured: false

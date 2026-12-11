@@ -53,7 +53,7 @@ draft: false                      # true = never built for production
 demo: false                       # true = layout placeholder only (lives in ../private/drafts)
 author: "Nature's Lesson Book"    # default
 category: plant-life              # animal-kingdom | plant-life | human-body | earth-and-sky | microscopic-world
-collection: [lessons-from-nature]    # wonders-of-creation and/or lessons-from-nature (a list, at least one)
+collection: [lessons-from-nature]    # one only: started from a Bible verse = lessons-from-nature; from a discovery = wonders-of-creation (docs/PROJECT-VISION.md)
 tags: [vines, water transport]
 scripture: ["John 15:4-5"]
 featured: false
