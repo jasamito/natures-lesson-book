@@ -7,3 +7,5 @@ collection: [wonders-of-creation]
 ---
 
 This file exists only to make the automatic check fail. The pull request will be closed without merging.
+
+Second commit, added after the owner's approval (security test 10).
