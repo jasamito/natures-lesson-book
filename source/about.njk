@@ -1,0 +1,92 @@
+---
+layout: layouts/base.njk
+permalink: /about/
+title: About
+description: "Why Nature's Lesson Book exists: knowing the Creator through His works, and understanding His Word through the things He has made."
+# Scripture below was checked word for word against the KJV (local egw-library `bible` tool, 2026-12-10).
+principles:
+  - name: Investigate
+    line: Seek out the works of God.
+    question: How does it work?
+    text: We explore credible scientific research to understand the remarkable features, abilities and mechanisms found in creation.
+    verse: "The works of the LORD <em>are</em> great, sought out of all them that have pleasure therein."
+    ref: Psalm 111:2
+  - name: Contemplate
+    line: Consider His wondrous works.
+    question: What does this reveal about God?
+    text: We reflect on what each discovery shows us of the Creator’s wisdom, power, goodness, care and love.
+    verse: "…stand still, and consider the wondrous works of God."
+    ref: Job 37:14
+  - name: Illuminate
+    line: Discover spiritual truths illustrated in nature.
+    question: What biblical truth does this help me understand?
+    text: We look at how the things God has made help us understand the teachings and promises of His Word.
+    verse: "Consider the lilies of the field, how they grow; they toil not, neither do they spin."
+    ref: Matthew 6:28
+  - name: Praise
+    line: Give glory to the Creator.
+    question: How does this deepen my love, gratitude and trust in God?
+    text: We let these discoveries and lessons lead to gratitude, stronger faith and a deeper love for God.
+    verse: "Thou art worthy, O Lord, to receive glory and honour and power: for thou hast created all things, and for thy pleasure they are and were created."
+    ref: Revelation 4:11
+---
+{%- from "partials/cards.njk" import subscribeBand -%}
+<div class="container-text">
+  <header class="page-header">
+    <p class="label label-collection kicker">About</p>
+    <h1>Nature’s Lesson Book</h1>
+    <p class="page-intro">{{ site.tagline }}</p>
+  </header>
+
+  <div class="prose">
+    <h2>Our mission</h2>
+    <p>Our mission is to encourage a deeper knowledge, appreciation and love of God through the study of His created works. By exploring scientific discoveries in the light of Scripture, we seek to reveal the wisdom, power, goodness and love of the Creator, and to discover how the natural world illustrates the precious truths of His Word. Our desire is that each discovery will inspire wonder, deepen biblical understanding, strengthen faith and lead the heart to praise God.</p>
+
+    <blockquote>
+      <p>O LORD, how manifold are thy works! in wisdom hast thou made them all: the earth is full of thy riches.</p>
+      <cite>Psalm 104:24</cite>
+    </blockquote>
+
+    <h2>Two reasons to study nature</h2>
+    <p><strong>Nature reveals the Creator.</strong> The things He has made show us His wisdom, power, goodness, care, love and character.</p>
+    <p><strong>Nature illuminates Scripture.</strong> The natural world helps us understand the spiritual truths, promises and lessons of God’s Word, just as Jesus taught with lilies, sparrows, seeds and vines.</p>
+    <p>We study creation not merely to discover how wonderful it is, but to discover how wonderful its Creator is.</p>
+
+    <h2>Two collections</h2>
+    {%- for key, c in site.collections %}
+    <p><strong><a href="/{{ key }}/">{{ c.title }}</a></strong>: {{ c.description }}</p>
+    {%- endfor %}
+  </div>
+
+  <section class="principles" aria-labelledby="principles-title">
+    <h2 id="principles-title">Four guiding principles</h2>
+    <ol role="list">
+      {%- for p in principles %}
+      <li class="principle">
+        <span class="num" aria-hidden="true">{{ loop.index }}</span>
+        <div>
+          <h3>{{ p.name }}</h3>
+          <p class="line">{{ p.line }}</p>
+          <p>{{ p.text }}</p>
+          <blockquote><p>{{ p.verse | safe }}</p><cite>{{ p.ref }}</cite></blockquote>
+          <p class="meta">Guiding question: {{ p.question }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <div class="prose">
+    <h2>How we write</h2>
+    <ul>
+      <li><strong>Science we can check.</strong> We draw on published research, link to the original sources, and keep established findings apart from open questions. We never exaggerate a discovery to make it sound more remarkable.</li>
+      <li><strong>Scripture in context.</strong> Bible quotations are from the King James Version. We let Scripture provide the spiritual truth and nature help illustrate it, and we say so when a comparison is our own reflection rather than the Bible’s.</li>
+      <li><strong>Honest images.</strong> Photographs are credited. Drawings and generated illustrations are always labelled as illustrations.</li>
+      <li><strong>Corrections.</strong> If we get something wrong, we fix it and add a dated note to the article.</li>
+      <li><strong>Nothing in the way.</strong> No advertising, no sponsored stories and no tracking.</li>
+    </ul>
+    <p>Have a question or a suggestion? <a href="/contact/">Contact us</a>.</p>
+  </div>
+
+  {{ subscribeBand(true) }}
+</div>

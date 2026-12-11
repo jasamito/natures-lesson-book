@@ -1,0 +1,108 @@
+---
+layout: layouts/base.njk
+ogType: article
+---
+{%- from "partials/cards.njk" import labels, card, subscribeBand -%}
+{%- set unpublished = draft or demo -%}
+{%- set jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": title,
+  "description": description,
+  "datePublished": pubDate | isoDate,
+  "dateModified": (updatedDate or pubDate) | isoDate,
+  "author": { "@type": "Organization", "name": author },
+  "publisher": { "@type": "Organization", "name": site.name, "url": site.url },
+  "mainEntityOfPage": page.url | absoluteUrl,
+  "keywords": tags | join(", ")
+} -%}
+<script type="application/ld+json">{{ jsonLd | dump | safe }}</script>
+{%- if unpublished %}
+<div class="unpublished-banner" data-unpublished-page>
+  <div class="container-text">
+    {%- if demo %}Demo article: placeholder text to test the layout. Not researched, and never published.
+    {%- else %}Draft: visible only on this computer’s preview. Not approved for publication.{% endif %}
+  </div>
+</div>
+{%- endif %}
+
+<article class="article" data-pagefind-body>
+  <header class="container-text article-header">
+    {{ labels({ demo: demo, draft: draft, category: category, collection: collection }, true, true) }}
+    <h1 data-pagefind-meta="title">{{ title }}</h1>
+    <p class="dek">{{ description }}</p>
+    <p class="meta byline">
+      <span>By {{ author }}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ pubDate | isoDate }}">{{ pubDate | readableDate }}</time>
+      {%- if updatedDate %}
+      <span aria-hidden="true">·</span>
+      <span>Updated <time datetime="{{ updatedDate | isoDate }}">{{ updatedDate | readableDate }}</time></span>
+      {%- endif %}
+      <span aria-hidden="true">·</span>
+      <span>{{ readingMinutes }} min read</span>
+    </p>
+  </header>
+
+  <figure class="hero">
+    <img src="{{ heroSrc }}" alt="{{ hero.alt }}" eleventy:widths="640,960,1280,1600" sizes="(min-width: 1080px) 1040px, 100vw" loading="eager" fetchpriority="high">
+    <figcaption class="container-text hero-caption">
+      {%- if hero.isIllustration %}<span class="badge illus">Illustration</span>{% endif %}
+      {%- if hero.caption %}<span>{{ hero.caption }}</span>{% endif %}
+      <span class="credit">
+        {%- if hero.creditUrl %}<a href="{{ hero.creditUrl }}" rel="noopener">{{ hero.credit }}</a>{% else %}{{ hero.credit }}{% endif %}
+        {%- if hero.license %}, {{ hero.license }}{% endif %}
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="container-text prose">
+    {{ content | safe }}
+  </div>
+
+  <footer class="container-text article-foot">
+    {%- if scripture.length %}
+    <p class="meta scripture-list"><strong>Scripture in this article (KJV):</strong> {{ scripture | join("; ") }}</p>
+    {%- endif %}
+
+    {%- if references.length %}
+    <section class="references" aria-labelledby="refs-title">
+      <h2 id="refs-title">Sources and further reading</h2>
+      <ol>
+        {%- for r in references %}
+        <li>
+          {{ r.authors }} ({{ r.year }}). {% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}.
+          {%- if r.journal %} <em>{{ r.journal }}</em>.{% endif %}
+          {%- if r.doi %} <a href="{{ r.doi | doiUrl }}" rel="noopener">doi:{{ r.doi | doiLabel }}</a>{% endif %}
+          {%- if r.note %}<span class="ref-note"> {{ r.note }}</span>{% endif %}
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+    {%- endif %}
+
+    {%- if tags.length %}
+    <ul class="tags" aria-label="Tags" role="list">
+      {%- for t in tags %}
+      <li data-pagefind-filter="tag">{{ t }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </footer>
+</article>
+
+<div class="container-text">
+  {{ subscribeBand(true) }}
+</div>
+
+{%- set related = collections.articles | relatedTo({ slug: slug, category: category, collection: collection, related: related }) %}
+{%- if related.length %}
+<section class="container section related" aria-labelledby="related-title">
+  <div class="section-head"><h2 id="related-title" class="section-title">Keep exploring</h2></div>
+  <ul role="list" class="related-grid">
+    {%- for a in related %}
+    <li>{{ card(a, "carousel") }}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

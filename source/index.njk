@@ -1,0 +1,93 @@
+---
+layout: layouts/base.njk
+permalink: /
+---
+{%- from "partials/cards.njk" import card, carousel, subscribeBand -%}
+{%- set all = collections.articles -%}
+{%- set jsonLd = { "@context": "https://schema.org", "@type": "WebSite", "name": site.name, "url": site.url, "description": site.description } -%}
+<script type="application/ld+json">{{ jsonLd | dump | safe }}</script>
+<div class="container">
+  <p class="tagline">{{ site.tagline }}</p>
+</div>
+
+{%- if not all.length %}
+<section class="container section welcome">
+  <h1>Welcome to Nature’s Lesson Book</h1>
+  <p class="welcome-intro">We explore remarkable discoveries in the natural world and what they reveal about the wisdom, power and love of their Creator, and how the things He has made help us understand His Word.</p>
+  <p class="welcome-intro">Our first articles are being prepared. Subscribe to hear when they are published.</p>
+  <div class="welcome-cols">
+    {%- for key, c in site.collections %}
+    <a class="welcome-col" href="/{{ key }}/">
+      <span class="label label-collection">Collection</span>
+      <h2>{{ c.title }}</h2>
+      <p>{{ c.description }}</p>
+    </a>
+    {%- endfor %}
+  </div>
+  <a class="btn btn-outline" href="/about/">About this site</a>
+</section>
+{%- else %}
+{%- set lead = all[0] -%}
+{%- set rest = all | skip(1) -%}
+{%- set featured = rest | featuredOnly | limit(8) -%}
+<h1 class="visually-hidden">Nature’s Lesson Book: latest articles</h1>
+
+<section class="container lead" aria-label="Lead story">
+  {{ card(lead, "lead", true, 2) }}
+</section>
+
+{%- if featured.length >= 2 %}
+<div class="featured-band">
+  <div class="container section">
+    {{ carousel("featured", "Featured Discoveries", featured) }}
+  </div>
+</div>
+{%- endif %}
+
+<div class="container section home-grid">
+  <section aria-labelledby="latest-title">
+    <div class="section-head">
+      <h2 id="latest-title" class="section-title">Latest Articles</h2>
+      <a class="section-link" href="/articles/">All articles</a>
+    </div>
+    <ul class="latest-list" role="list">
+      {%- for a in rest | limit(6) %}
+      <li>{{ card(a, "list") }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <aside class="home-aside" aria-label="Collections and topics">
+    {%- for key, c in site.collections %}
+    {%- set items = all | inCollection(key) | limit(3) %}
+    {%- if items.length %}
+    <section class="aside-block" aria-labelledby="aside-{{ key }}">
+      <h2 id="aside-{{ key }}" class="aside-title"><a href="/{{ key }}/">{{ c.title }}</a></h2>
+      <p class="aside-desc">{{ c.emphasis }}</p>
+      <ul role="list" class="aside-list">
+        {%- for a in items %}
+        <li>{{ card(a, "compact") }}</li>
+        {%- endfor %}
+      </ul>
+      <a class="section-link" href="/{{ key }}/">More {{ c.short | lower }} →</a>
+    </section>
+    {%- endif %}
+    {%- endfor %}
+
+    {%- if collections.topics.length %}
+    <section class="aside-block" aria-labelledby="aside-topics">
+      <h2 id="aside-topics" class="aside-title">Browse by topic</h2>
+      <ul role="list" class="topic-list">
+        {%- for t in collections.topics %}
+        <li><a href="/topics/{{ t.key }}/"><span>{{ t.title }}</span><span class="meta">{{ t.count }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+  </aside>
+</div>
+{%- endif %}
+
+<div class="container">
+  {{ subscribeBand() }}
+</div>

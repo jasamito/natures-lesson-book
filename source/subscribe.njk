@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+permalink: /subscribe/
+title: Subscribe
+description: "Get one email when a new Nature's Lesson Book article is published."
+---
+{%- from "partials/icons.njk" import icon -%}
+<div class="container-text">
+  <header class="page-header">
+    <h1>Subscribe</h1>
+    <p class="page-intro">One email when a new article is published, about once a week. No spam, no sharing of your address, and you can unsubscribe at any time.</p>
+  </header>
+
+  {%- if site.newsletterFormAction %}
+  <form class="form" action="{{ site.newsletterFormAction }}" method="POST">
+    <div class="field">
+      <label for="s-email">Email address</label>
+      <input id="s-email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <p class="meta">You’ll receive a confirmation email first. Your address is used only to send these updates. See our <a href="/privacy/">privacy notice</a>.</p>
+    <div><button class="btn btn-primary" type="submit">Subscribe</button></div>
+  </form>
+  {%- else %}
+  <div class="soon">
+    <p class="notice">Our email newsletter is being set up and will open soon.</p>
+    <p>In the meantime, you can follow new articles with any feed reader:</p>
+    <p><a class="btn btn-outline" href="/rss.xml">{{ icon("rss") }} RSS feed</a></p>
+  </div>
+  {%- endif %}
+</div>

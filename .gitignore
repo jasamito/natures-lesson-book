@@ -1,0 +1,26 @@
+# Build output and dependencies
+node_modules/
+site/
+.dev-site/
+.cache/
+
+# Local-preview copy of ../private/drafts (generated, never committed)
+source/articles/_drafts/
+
+# Secrets: never commit
+.env
+.env.*
+*.pem
+*.key
+
+# Local tooling noise
+*.log
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+
+# Drafts and research live OUTSIDE this repository, in ../private/.
+# These patterns are a second line of defence in case one is copied in.
+drafts/
+research/
+private/

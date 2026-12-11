@@ -1,0 +1,80 @@
+{%- from "partials/icons.njk" import icon -%}
+
+{#- Draft/demo badge, topic label and (optionally) collection labels. -#}
+{%- macro labels(d, showCollections = false, linkTopic = false) -%}
+<div class="labels">
+  {%- if d.demo %}<span class="badge" data-unpublished="demo">Demo</span>
+  {%- elif d.draft %}<span class="badge" data-unpublished="draft">Draft</span>{% endif %}
+  {%- if linkTopic %}
+  <a class="label label-topic" href="/topics/{{ d.category }}/" data-pagefind-filter="topic">{{ d.category | categoryTitle }}</a>
+  {%- else %}
+  <span class="label label-topic">{{ d.category | categoryTitle }}</span>
+  {%- endif %}
+  {%- if showCollections %}{% for c in d.collection %}
+  <a class="label label-collection" href="/{{ c }}/">{{ c | collectionTitle }}</a>
+  {%- endfor %}{% endif %}
+</div>
+{%- endmacro -%}
+
+{#- Article card. variant: lead | list | carousel | compact -#}
+{%- macro card(a, variant = "list", eager = false, level = 3) -%}
+{%- set d = a.data -%}
+{%- set sizes = {
+  "lead": "(min-width: 1000px) 720px, 100vw",
+  "list": "(min-width: 768px) 320px, 100vw",
+  "carousel": "(min-width: 1000px) 380px, 80vw",
+  "compact": "120px"
+}[variant] -%}
+{%- set widths = "160,240" if variant == "compact" else ("480,800,1200,1600" if variant == "lead" else "400,640,900") -%}
+<article class="card card--{{ variant }}">
+  <a href="{{ a.url }}" class="card-media" tabindex="-1" aria-hidden="true">
+    <img src="{{ d.heroSrc }}" alt="" eleventy:widths="{{ widths }}" sizes="{{ sizes }}"{% if eager %} loading="eager" fetchpriority="high"{% endif %}>
+  </a>
+  <div class="card-body">
+    {%- if variant != "compact" %}{{ labels(d) }}{% endif %}
+    {%- if level == 2 %}
+    <h2 class="card-title"><a href="{{ a.url }}">{{ d.title }}</a></h2>
+    {%- else %}
+    <h3 class="card-title"><a href="{{ a.url }}">{{ d.title }}</a></h3>
+    {%- endif %}
+    {%- if variant != "compact" %}
+    <p class="card-dek">{{ d.description }}</p>
+    {%- endif %}
+    <p class="meta card-meta">
+      <time datetime="{{ d.pubDate | isoDate }}">{{ d.pubDate | readableDate }}</time>
+      {%- if variant != "compact" %}<span aria-hidden="true"> · </span><span>{{ d.readingMinutes }} min read</span>{% endif %}
+    </p>
+  </div>
+</article>
+{%- endmacro -%}
+
+{#- Horizontal scroll-snap carousel. -#}
+{%- macro carousel(id, title, items) -%}
+<section class="carousel" aria-labelledby="{{ id }}-title" data-carousel>
+  <div class="section-head">
+    <h2 id="{{ id }}-title" class="section-title">{{ title }}</h2>
+    <div class="carousel-controls">
+      <button type="button" class="icon-btn carousel-btn" data-prev aria-label="Previous {{ title | lower }}" aria-controls="{{ id }}-track">{{ icon("chevron-left") }}</button>
+      <button type="button" class="icon-btn carousel-btn" data-next aria-label="Next {{ title | lower }}" aria-controls="{{ id }}-track">{{ icon("chevron-right") }}</button>
+    </div>
+  </div>
+  <ul id="{{ id }}-track" class="carousel-track" role="list">
+    {%- for a in items %}
+    <li class="carousel-item">{{ card(a, "carousel") }}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endmacro -%}
+
+{#- "A new wonder each week" band. -#}
+{%- macro subscribeBand(compact = false) -%}
+<section class="subscribe-band{% if compact %} compact{% endif %}" aria-labelledby="subscribe-band-title">
+  <div class="inner">
+    <div>
+      <h2 id="subscribe-band-title">A new wonder each week</h2>
+      <p>Get one email when a new article is published. No spam, and you can unsubscribe at any time.</p>
+    </div>
+    <a class="btn btn-primary" href="/subscribe/">Subscribe</a>
+  </div>
+</section>
+{%- endmacro -%}

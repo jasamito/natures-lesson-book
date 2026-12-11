@@ -1,0 +1,18 @@
+---
+layout: layouts/listing.njk
+permalink: /articles/
+title: "All articles"
+
+intro: "Every article, newest first: discoveries from the natural world and the lessons they teach."
+---
+{%- from "partials/cards.njk" import card -%}
+{%- set items = collections.articles -%}
+{%- if not items.length %}
+<p class="notice empty">Articles will appear here as they are published.</p>
+{%- else %}
+<ul role="list" class="listing">
+  {%- for a in items %}
+  <li>{{ card(a, "list", loop.first, 2) }}</li>
+  {%- endfor %}
+</ul>
+{%- endif %}

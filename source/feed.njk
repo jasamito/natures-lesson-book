@@ -1,0 +1,24 @@
+---
+permalink: /rss.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.name }}</title>
+    <link>{{ site.url }}/</link>
+    <atom:link href="{{ '/rss.xml' | absoluteUrl }}" rel="self" type="application/rss+xml"/>
+    <description>{{ site.description }}</description>
+    <language>en</language>
+    {%- for a in collections.articles | limit(30) %}
+    <item>
+      <title>{{ a.data.title }}</title>
+      <link>{{ a.url | absoluteUrl }}</link>
+      <guid isPermaLink="true">{{ a.url | absoluteUrl }}</guid>
+      <description>{{ a.data.description }}</description>
+      <pubDate>{{ a.data.pubDate | rfc822Date }}</pubDate>
+      <category>{{ a.data.category | categoryTitle }}</category>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

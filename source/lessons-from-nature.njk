@@ -1,0 +1,18 @@
+---
+layout: layouts/listing.njk
+permalink: /lessons-from-nature/
+title: "Lessons from Nature"
+kicker: "Collection"
+intro: "Natural objects and processes that help us understand the truths and promises of Scripture."
+---
+{%- from "partials/cards.njk" import card -%}
+{%- set items = collections.articles | inCollection("lessons-from-nature") -%}
+{%- if not items.length %}
+<p class="notice empty">Articles will appear here as they are published.</p>
+{%- else %}
+<ul role="list" class="listing">
+  {%- for a in items %}
+  <li>{{ card(a, "list", loop.first, 2) }}</li>
+  {%- endfor %}
+</ul>
+{%- endif %}
