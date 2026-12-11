@@ -1,7 +1,7 @@
 ---
 title: "The Hidden Hinge in a Dragonfly's Wing"
 description: "Halfway along the front edge of every dragonfly wing is a tiny joint called the nodus. Scientists are discovering how it lets a wing bend in the right way, and engineers are learning from it."
-pubDate: 2026-12-18
+pubDate: 2026-12-10
 draft: false
 category: animal-kingdom
 collection: [wonders-of-creation]
