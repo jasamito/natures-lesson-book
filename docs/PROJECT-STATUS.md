@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-11
+Last updated: 2026-12-14
 
 ## Done
 
@@ -79,6 +79,7 @@ Last updated: 2026-12-11
 | 2026-12-10 | Canonical address is `https://natureslessonbook.com/`; `www` redirects to it |
 | 2026-12-11 | New logo: a leaf in a frame, all green (one colour, follows the header colour in dark mode), replacing the open-book mark. Picked by the owner from 10 coded concepts and Magnific explorations, then redrawn as a clean vector (concepts in `../private/design/logo-concepts/`). Used in the header, footer, favicon and default sharing image |
 | 2026-12-11 | One collection per article: started from a Bible verse → Lessons from Nature; started from a discovery → Wonders of Creation. Both collections kept |
+| 2026-12-14 | Contact form gets an hCaptcha spam check (Web3Forms free plan), after SEO-sales spam arrived in the first days. The owner switched it on in the Web3Forms dashboard; the privacy page now mentions a spam-protection service on the contact page |
 
 ## Open questions
 

@@ -35,6 +35,13 @@ description: "Send a question, a suggestion or a word of encouragement to Nature
       <label for="c-message">Message</label>
       <textarea id="c-message" name="message" required maxlength="5000"></textarea>
     </div>
+    {#- Spam check (hCaptcha through Web3Forms, free-plan site key). site.js loads the hCaptcha
+        script only on this page; the CSP in _headers.njk allows hcaptcha.com for it. -#}
+    <div class="captcha">
+      <div class="h-captcha" data-captcha="true" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"></div>
+      <p class="captcha-error" role="alert" hidden data-captcha-error>Please complete the spam check above, then press Send again.</p>
+      <noscript><p class="notice">The contact form uses a short spam check that needs JavaScript. Please turn JavaScript on to send a message.</p></noscript>
+    </div>
     <p class="meta">We use your email address only to reply to you. See our <a href="/privacy/">privacy notice</a>.</p>
     <div><button class="btn btn-primary" type="submit"{% if not connected %} disabled{% endif %}>Send message</button></div>
   </form>
