@@ -491,6 +491,8 @@ main { display: block; min-height: 60vh; }
 /* ---------- Small page bits ---------- */
 .contact-page .notice { margin: 8px 0 24px; }
 .contact-form { margin-top: 16px; }
+.captcha { display: grid; gap: 8px; min-height: 78px; }
+.captcha-error { margin: 0; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; color: var(--accent); }
 .soon { display: grid; gap: 16px; margin-top: 8px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 

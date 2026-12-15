@@ -129,3 +129,22 @@ window.nlbMountSearch = async (selector, fallback, query) => {
   const q = new URLSearchParams(location.search).get("q") || undefined;
   window.nlbMountSearch("#search-page-ui", document.querySelector(".search-page-fallback"), q);
 })();
+
+// ---------- Contact form spam check (hCaptcha, loaded only on pages that have the widget) ----------
+(() => {
+  const widget = document.querySelector(".h-captcha");
+  const form = widget?.closest("form");
+  if (!widget || !form) return;
+  widget.dataset.theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  const s = document.createElement("script");
+  s.src = "https://js.hcaptcha.com/1/api.js?recaptchacompat=off";
+  s.async = true;
+  document.body.append(s);
+  const error = form.querySelector("[data-captcha-error]");
+  form.addEventListener("submit", (e) => {
+    const answer = form.querySelector('textarea[name="h-captcha-response"]')?.value;
+    if (answer) { if (error) error.hidden = true; return; }
+    e.preventDefault();
+    if (error) error.hidden = false;
+  });
+})();
