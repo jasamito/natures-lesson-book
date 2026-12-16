@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 ## Done
 
@@ -38,6 +38,7 @@ Last updated: 2026-12-14
 
 - Design review by the owner (local preview).
 - **2026-12-11**: The first three Lessons from Nature articles, approved by the owner after local preview and dated 11 December 2026: The Stork Knows Her Appointed Times (Jeremiah 8:7), The Locusts Have No King (Proverbs 30:24–28) and The Sheep Know His Voice (John 10). One pull request each. Research records in `../private/research/<slug>/`; the remaining ideas are in `../private/ideas.md`.
+- **2026-12-16**: Consider Her Ways (Proverbs 6:6–8; harvester ants storing seed: J. T. Moggridge's 1873 granaries, Tschinkel & Kwapich 2016, Reyes-López & Fernández-Haeger 2002), dated 18 December 2026. Owner approved the local preview on 2026-12-16; pull request opened for a Friday merge. Research record in `../private/research/consider-her-ways/`.
 
 ## Known issues
 
