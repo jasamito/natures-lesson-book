@@ -58,7 +58,7 @@ references:
 <cite>Psalm 104:24</cite>
 </blockquote>
 
-A while ago we helped a family near us open up a beaver dam. It looked like a loose heap of sticks. It did not come apart like one.
+About sixteen years ago, out in the country, we helped a family who lived near us open up a beaver dam. It looked like a loose heap of sticks. It did not come apart like one.
 
 People who have opened beaver dams often meet a second surprise as well: leave a gap, and it may be closed again by morning. Both surprises have the same answer. A beaver dam is built, sealed and kept with a skill that researchers have spent decades trying to understand, and part of the answer is that the beaver is listening.
 
