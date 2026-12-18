@@ -92,6 +92,8 @@ Hearing a leak, though, is not the same as finding it. Richard describes what a 
 
 So sound brings the beaver to the dam, and touch finds the leak. Richard showed how much the touch matters with a simple test. On 6 November 1961 he let water drain from behind a dam through a short pipe, three metres long. The beaver could hear water gushing out below the dam, and it followed the sound. It checked the upstream face of the dam, starting at the point where the noise held it. But from there it could not feel the water flowing into the pipe, so at first its response missed the mark: it plastered a thick layer of mud over the whole upstream face, especially on the side nearest the pipe. Only by chance, while dredging mud from the bottom, did it swim into the current rushing into the pipe. Then its behaviour changed at once, and a few armfuls of mud closed the pipe. It had taken nine days.
 
+Later Richard raised the mouth of the pipe so that it drew water from the surface, in the middle of the stream, where mud pushed along the bottom could not reach it. The beaver piled up a pyramid of mud underneath it, and closed it in four days.
+
 When a beaver does find a leak, it mends it from the side where the water is going in. In his summary Richard writes that repairs are "always made on the upstream portion," whereas muskrats given the same problem put mud on the downstream end of the pipe, where the water comes out.
 
 Anyone who has seen a road culvert stuffed with sticks will recognise the habit. Beavers like to build at culverts, the King County review observes dryly, "because a culvert is a small hole in an otherwise perfectly good dam."
