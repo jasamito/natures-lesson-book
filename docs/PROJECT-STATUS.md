@@ -41,6 +41,7 @@ Last updated: 2027-01-01
 - **2026-12-16**: Consider Her Ways (Proverbs 6:6–8; harvester ants storing seed: J. T. Moggridge's 1873 granaries, Tschinkel & Kwapich 2016, Reyes-López & Fernández-Haeger 2002), dated 18 December 2026. Owner approved the local preview on 2026-12-16; pull request opened for a Friday merge. Research record in `../private/research/consider-her-ways/`.
 - **2027-01-01**: Through the Scent of Water (Job 14:7–9; how salmon learn and follow the smell of home, opening with the Prairie Creek hatchery salmon of 1964), Wonders of Creation, dated 1 January 2027. Owner approved the local preview on 2027-01-01; pull request opened the same day. Research record in `../private/research/through-the-scent-of-water/`.
 - **2027-01-01**: The Wild Asses Quench Their Thirst (Psalm 104:10–12; wild donkeys that dig desert wells other animals drink from: Lundgren et al. 2021, with the published disagreement over donkeys' effects), Wonders of Creation, dated 1 January 2027. Owner approved the local preview on 2027-01-01; pull request opened the same day. Research record in `../private/research/the-wild-asses-quench-their-thirst/`.
+- **2027-01-01**: Comely in Going (Proverbs 30:29–31; how the lion, the greyhound and the he goat go: Grinnell et al. 1995, Usherwood & Wilson 2005, Biancardi & Minetti 2017), Lessons from Nature, dated 1 January 2027. Owner approved the local preview on 2027-01-01; pull request opened the same day. Research record in `../private/research/comely-in-going/`.
 
 ## Known issues
 
